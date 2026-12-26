@@ -26,7 +26,7 @@ function Register-WdCheck {
 }
 
 function Get-WdChecks { return @($script:WdChecks.Values) }
-function Get-WdCheck { param([string]$Id) return $script:WdChecks[$Id] }
+function Get-WdCheck { param([string]$Id); return $script:WdChecks[$Id] }
 
 function Get-WdCheckFiles {
     param([Parameter(Mandatory)][string]$Folder)

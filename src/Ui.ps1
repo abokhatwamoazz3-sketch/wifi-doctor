@@ -1,7 +1,7 @@
 # Ui.ps1
 # Everything that prints or asks. Kept apart from Core so the engine can be tested.
 
-function Write-WdLine { param([string]$Text = '', [string]$Color = 'Gray') Write-Host $Text -ForegroundColor $Color }
+function Write-WdLine { param([string]$Text = '', [string]$Color = 'Gray'); Write-Host $Text -ForegroundColor $Color }
 
 function Write-WdWrapped {
     param([string]$Text, [string]$Indent = '      ', [string]$Color = 'Gray', [int]$Width = 92)
@@ -199,7 +199,7 @@ function Invoke-WdUndoCommand {
 
 
 
-function Format-WdMs { param($Value) if ($null -eq $Value) { return 'no reply' } return ('{0} ms' -f $Value) }
+function Format-WdMs { param($Value); if ($null -eq $Value) { return 'no reply' } return ('{0} ms' -f $Value) }
 
 function Show-WdSpeedResult {
     param([Parameter(Mandatory)]$Result, [object[]]$History = @())

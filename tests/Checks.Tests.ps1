@@ -1,6 +1,6 @@
 # Runs every check against the made-up PCs in Profiles.ps1.
 
-function Get-WdTestResult { param($Facts, [string]$Id) return @(Invoke-WdChecks -Facts $Facts -Only @($Id))[0].Result }
+function Get-WdTestResult { param($Facts, [string]$Id); return @(Invoke-WdChecks -Facts $Facts -Only @($Id))[0].Result }
 
 It 'every check is complete and has a unique id' {
     Assert-Equal 8 @(Get-WdChecks).Count

@@ -29,7 +29,7 @@ function Import-WdWlanApi { }
 function Get-WdConnection { return $script:Fake.Connection }
 function Get-WdNearby { return @($script:Fake.Nearby) }
 function Get-WdAdapter { return $script:Fake.Adapter }
-function Get-WdAdvancedProperties { param([string]$Adapter) return @($script:Fake.Advanced) }
+function Get-WdAdvancedProperties { param([string]$Adapter); return @($script:Fake.Advanced) }
 
 function Set-WdAdvancedProperty {
     param([string]$Adapter, [string]$Keyword, [string]$Value)
@@ -37,8 +37,8 @@ function Set-WdAdvancedProperty {
     foreach ($p in $script:Fake.Advanced) { if ($p.Keyword -eq $Keyword) { $p.Value = $Value } }
 }
 
-function Get-WdAdapterPowerSaving { param([string]$Adapter) return $script:Fake.PowerSaving }
-function Set-WdAdapterPowerSaving { param([string]$Adapter, [string]$Value) [void]$script:Fake.Calls.Add("allow-off=$Value"); $script:Fake.PowerSaving = $Value }
+function Get-WdAdapterPowerSaving { param([string]$Adapter); return $script:Fake.PowerSaving }
+function Set-WdAdapterPowerSaving { param([string]$Adapter, [string]$Value); [void]$script:Fake.Calls.Add("allow-off=$Value"); $script:Fake.PowerSaving = $Value }
 
 function Get-WdActiveScheme { return $script:Fake.Scheme }
 function Get-WdPowerSetting {
@@ -53,7 +53,7 @@ function Set-WdPowerSetting {
     if ($null -ne $Dc) { $script:Fake.PowerPlan.Dc = [int64]$Dc }
 }
 
-function Get-WdWlanEvents { param([int]$Days = 7) return @($script:Fake.Events) }
+function Get-WdWlanEvents { param([int]$Days = 7); return @($script:Fake.Events) }
 function Test-WdOnBattery { return [pscustomobject]@{ HasBattery = [bool]$script:Fake.HasBattery } }
 function Get-WdGateway { return $script:Fake.Gateway }
 
@@ -64,4 +64,4 @@ function Invoke-WdPing {
     return [pscustomobject]@{ Target = $Target; Times = @($p.Times); Lost = $p.Lost; Sent = (@($p.Times).Count + $p.Lost) }
 }
 
-function Invoke-WdDownloadTest { param([int64]$Bytes, [int]$TimeoutSeconds) return $script:Fake.DownloadMbps }
+function Invoke-WdDownloadTest { param([int64]$Bytes, [int]$TimeoutSeconds); return $script:Fake.DownloadMbps }

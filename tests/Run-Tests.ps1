@@ -35,7 +35,7 @@ function It {
         Write-Host ("       {0}" -f $_.InvocationInfo.PositionMessage) -ForegroundColor DarkRed
     }
 }
-function Assert-True { param($Condition, [string]$Message = 'Expected true') if (-not $Condition) { throw $Message } }
+function Assert-True { param($Condition, [string]$Message = 'Expected true'); if (-not $Condition) { throw $Message } }
 function Assert-Equal {
     param($Expected, $Actual, [string]$Message = '')
     $e = [string]$Expected; $a = [string]$Actual

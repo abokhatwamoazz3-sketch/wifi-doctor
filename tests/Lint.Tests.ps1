@@ -1,6 +1,6 @@
 # Catches problems that would only show up on a real Windows PowerShell 5.1.
 
-$script:AllScripts = @(Get-ChildItem -LiteralPath $root -Recurse -Include '*.ps1' -File | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' })
+$script:AllScripts = @(Get-ChildItem -LiteralPath $root -Recurse -Filter '*.ps1' -File | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' })
 
 It 'every script parses without errors' {
     foreach ($f in $script:AllScripts) {
